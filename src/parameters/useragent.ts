@@ -1,4 +1,4 @@
-import ua from "useragent";
+import { UAParser } from "ua-parser-js";
 import { FingerprintResultComponent, FingerprintParameter } from "../types";
 
 interface Useragent extends FingerprintResultComponent {
@@ -13,28 +13,29 @@ interface Useragent extends FingerprintResultComponent {
     };
     os: {
       family: string;
-      major: string;
-      minor: string;
+      version: string;
     };
   };
 }
 
 export const useragent: FingerprintParameter<Useragent> = function (next) {
-  const agent = ua.parse(this.req.headers["user-agent"]);
+  const agent = UAParser(this.req.headers["user-agent"]);
+
+  const osVersion = agent.os.version || "0.0.0";
+
   next(null, {
     useragent: {
       browser: {
-        family: agent.family,
-        version: agent.major,
+        family: agent.browser.name,
+        version: agent.browser.major,
       },
       device: {
-        family: agent.device.family,
-        version: agent.device.major,
+        family: agent.device.vendor || "Other",
+        version: agent.device.model || "0",
       },
       os: {
-        family: agent.os.family,
-        major: agent.os.major,
-        minor: agent.os.minor,
+        family: agent.os.name,
+        version: osVersion.split(".")[0],
       },
     },
   });

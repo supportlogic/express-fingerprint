@@ -40,8 +40,7 @@ it("without option", function (done) {
         },
         os: {
           family: "string",
-          major: (v: string) => !!v.match(/^[0-9.]+$/),
-          minor: (v: string) => !!v.match(/^[0-9.]+$/),
+          version: (v: string) => !!v.match(/^[0-9.]+$/),
         },
       },
       acceptHeaders: {

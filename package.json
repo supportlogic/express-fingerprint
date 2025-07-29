@@ -33,7 +33,7 @@
     "geoip-lite": "^1.4.2",
     "murmurhash3js": "^3.0.1",
     "traverse": "^0.6.6",
-    "useragent": "^2.3.0"
+    "ua-parser-js": "^2.0.4"
   },
   "peerDependencies": {
     "express": "*"
@@ -45,7 +45,6 @@
     "@types/mocha": "^8.0.0",
     "@types/murmurhash3js": "^3.0.2",
     "@types/traverse": "^0.6.32",
-    "@types/useragent": "^2.1.1",
     "eslint": "^7.3.1",
     "eslint-config-prettier": "^6.11.0",
     "eslint-plugin-prettier": "^3.1.4",

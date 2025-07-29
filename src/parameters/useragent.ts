@@ -26,15 +26,15 @@ export const useragent: FingerprintParameter<Useragent> = function (next) {
   next(null, {
     useragent: {
       browser: {
-        family: agent.browser.name,
-        version: agent.browser.major,
+        family: agent.browser.name || "Other",
+        version: agent.browser.major || "0",
       },
       device: {
         family: agent.device.vendor || "Other",
         version: agent.device.model || "0",
       },
       os: {
-        family: agent.os.name,
+        family: agent.os.name || "Other",
         version: osVersion.split(".")[0],
       },
     },

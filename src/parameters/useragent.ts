@@ -1,4 +1,4 @@
-import { UAParser } from "ua-parser-js";
+import Bowser from "bowser";
 import { FingerprintResultComponent, FingerprintParameter } from "../types";
 
 interface Useragent extends FingerprintResultComponent {
@@ -18,24 +18,47 @@ interface Useragent extends FingerprintResultComponent {
   };
 }
 
-export const useragent: FingerprintParameter<Useragent> = function (next) {
-  const agent = UAParser(this.req.headers["user-agent"]);
+const fallback = {
+  browser: {
+    family: "Other",
+    version: "0",
+  },
+  device: {
+    family: "Other",
+    version: "0",
+  },
+  os: {
+    family: "Other",
+    version: "0",
+  },
+};
 
-  const osVersion = agent.os.version || "0.0.0";
+export const useragent: FingerprintParameter<Useragent> = function (next) {
+  const userAgent = this.req.headers["user-agent"];
+  if (!userAgent) {
+    next(null, {
+      useragent: fallback,
+    });
+    return;
+  }
+
+  const parser = Bowser.getParser(userAgent);
+
+  const result = parser.getResult();
 
   next(null, {
     useragent: {
       browser: {
-        family: agent.browser.name || "Other",
-        version: agent.browser.major || "0",
+        family: result.browser.name || fallback.browser.family,
+        version: result.browser.version || fallback.browser.version,
       },
       device: {
-        family: agent.device.vendor || "Other",
-        version: agent.device.model || "0",
+        family: result.platform.type || fallback.device.family,
+        version: result.platform.model || fallback.device.version,
       },
       os: {
-        family: agent.os.name || "Other",
-        version: osVersion.split(".")[0],
+        family: result.os.name || fallback.os.family,
+        version: result.os.versionName || fallback.os.version,
       },
     },
   });
